@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zachary E. M. Burson - Cybersecurity Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 600;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: #667eea;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 3rem 2rem;
+            background-color: white;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 1rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Experience Cards */
+        .experience-card {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .experience-header h4 {
+            color: #333;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .date-badge {
+            background-color: #667eea;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .position-title {
+            color: #764ba2;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .experience-card li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 3px solid #667eea;
+        }
+
+        .skill-category h4 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li:before {
+            content: "▸";
+            color: #667eea;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        /* Education & Certifications */
+        .cert-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+
+        .cert-badge:hover {
+            transform: scale(1.05);
+        }
+
+        /* Education Entry */
+        .education-entry {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .education-entry h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .school-name {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-entry p {
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>Zachary E. M. Burson</h1>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1>Cybersecurity Professional</h1>
+            <p>Offensive Cyber Operations Specialist | Military Veteran | Security Researcher</p>
+            <div class="hero-subtitle">
+                14+ years of military service | 5+ years in offensive cyber operations | 11+ professional certifications
+            </div>
+            <div class="contact-buttons">
+                <a href="mailto:zchbrsn@gmail.com" class="btn">Email Me</a>
+                <a href="https://www.linkedin.com/in/zchbrsn/" class="btn btn-secondary" target="_blank">LinkedIn</a>
+                <a href="https://github.com/zchbrsn" class="btn btn-secondary" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <p>I am a dedicated cybersecurity professional with extensive experience in offensive cyber operations and military service. With a strong foundation in network security, penetration testing, and cyber warfare, I bring both technical expertise and leadership capabilities to every project. My passion for cybersecurity is matched by my commitment to continuous learning and professional development.</p>
+        
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number">14+</span>
+                <span class="stat-label">Years Military Service</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">5+</span>
+                <span class="stat-label">Years Cyber Ops</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">11+</span>
+                <span class="stat-label">Certifications</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">Expert</span>
+                <span class="stat-label">Penetration Testing</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="container">
+        <h2>Professional Experience</h2>
+        
+        <div class="experience-card">
+            <div class="experience-header">
+                <h4>Cyber Attack Operator</h4>
+                <span class="date-badge">2025 - Present</span>
+            </div>
+            <div class="position-title">United States Air Force</div>
+            <p>Orchestrating offensive cyber operations with focus on advanced persistent threat modeling and network exploitation techniques.</p>
+            <ul>
+                <li>Leading offensive cyber campaigns with strategic impact</li>
+                <li>Developing and executing sophisticated attack scenarios</li>
+                <li>Analyzing threat landscapes and adversary capabilities</li>
+                <li>Mentoring junior cyber operators on advanced techniques</li>
+            </ul>
+        </div>
+
+        <div class="experience-card">
+            <div class="experience-header">
+                <h4>Cyber Network Operator</h4>
+                <span class="date-badge">2020 - 2025</span>
+            </div>
+            <div class="position-title">United States Air Force</div>
+            <p>Conducted offensive and defensive cyber operations on critical infrastructure and military networks.</p>
+            <ul>
+                <li>Performed network penetration testing and vulnerability assessments</li>
+                <li>Executed cyber attacks on simulated networks during training</li>
+                <li>Analyzed network traffic and system logs for threats</li>
+                <li>Developed custom exploitation tools and scripts</li>
+                <li>Maintained classified network security information</li>
+            </ul>
+        </div>
+
+        <div class="experience-card">
+            <div class="experience-header">
+                <h4>Cyber Warfare Technician</h4>
+                <span class="date-badge">2019 - 2020</span>
+            </div>
+            <div class="position-title">United States Air Force</div>
+            <p>Specialized training in cyber warfare tactics and advanced offensive security techniques.</p>
+            <ul>
+                <li>Completed intensive cyber warfare training program</li>
+                <li>Mastered advanced exploitation frameworks and tools</li>
+                <li>Studied adversary tactics and defensive countermeasures</li>
+            </ul>
+        </div>
+
+        <div class="experience-card">
+            <div class="experience-header">
+                <h4>Air Terminal Operations Specialist</h4>
+                <span class="date-badge">2014 - 2019</span>
+            </div>
+            <div class="position-title">United States Air Force</div>
+            <p>Managed cargo and personnel operations at military air terminals.</p>
+            <ul>
+                <li>Coordinated complex logistics operations</li>
+                <li>Trained and supervised junior personnel</li>
+                <li>Maintained equipment and safety standards</li>
+            </ul>
+        </div>
+
+        <div class="experience-card">
+            <div class="experience-header">
+                <h4>Aerial Port Services Specialist</h4>
+                <span class="date-badge">2011 - 2014</span>
+            </div>
+            <div class="position-title">United States Air Force</div>
+            <p>Provided critical support for military airlift operations.</p>
+            <ul>
+                <li>Managed cargo handling and aircraft support</li>
+                <li>Ensured operational readiness of equipment</li>
+                <li>Followed strict military safety protocols</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="container">
+        <h2>Technical Skills & Expertise</h2>
+        
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Offensive Security</h4>
+                <ul class="skill-list">
+                    <li>Penetration Testing</li>
+                    <li>Network Exploitation</li>
+                    <li>Vulnerability Assessment</li>
+                    <li>Malware Analysis</li>
+                    <li>Social Engineering</li>
+                    <li>Red Team Operations</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h4>Tools & Platforms</h4>
+                <ul class="skill-list">
+                    <li>Metasploit Framework</li>
+                    <li>Burp Suite</li>
+                    <li>Wireshark</li>
+                    <li>Kali Linux</li>
+                    <li>Nmap</li>
+                    <li>SQLmap</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h4>Systems & Networking</h4>
+                <ul class="skill-list">
+                    <li>TCP/IP Protocols</li>
+                    <li>Network Architecture</li>
+                    <li>Windows Systems</li>
+                    <li>Linux Administration</li>
+                    <li>Firewalls & VPNs</li>
+                    <li>Cloud Security</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h4>Forensics & Analysis</h4>
+                <ul class="skill-list">
+                    <li>Digital Forensics</li>
+                    <li>Log Analysis</li>
+                    <li>Incident Response</li>
+                    <li>Memory Forensics</li>
+                    <li>Network Traffic Analysis</li>
+                    <li>Threat Intelligence</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h4>Programming & Scripting</h4>
+                <ul class="skill-list">
+                    <li>Python</li>
+                    <li>Bash/Shell Scripting</li>
+                    <li>PowerShell</li>
+                    <li>JavaScript</li>
+                    <li>Java</li>
+                    <li>SQL</li>
+                </ul>
+            </div>
+
+            <div class="skill-category">
+                <h4>Professional Attributes</h4>
+                <ul class="skill-list">
+                    <li>Leadership & Mentoring</li>
+                    <li>Strategic Planning</li>
+                    <li>Problem Solving</li>
+                    <li>Technical Writing</li>
+                    <li>Team Collaboration</li>
+                    <li>Security Compliance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="container">
+        <h2>Education & Certifications</h2>
+        
+        <h3>Academic Credentials</h3>
+        <div class="education-entry">
+            <div class="school-name">Master of Science in Cybersecurity</div>
+            <p><strong>Georgia Institute of Technology</strong></p>
+            <p>In Progress | Focus on offensive security and threat analysis</p>
+        </div>
+
+        <div class="education-entry">
+            <div class="school-name">Bachelor of Science in Computer Science</div>
+            <p><strong>University of Maryland Global Campus</strong></p>
+            <p>Completed | Comprehensive foundation in computer systems and software development</p>
+        </div>
+
+        <div class="education-entry">
+            <div class="school-name">Associate Degree in Cyber Operations</div>
+            <p><strong>Community College of the Air Force</strong></p>
+            <p>Completed | Specialized training in military cyber operations</p>
+        </div>
+
+        <h3>Professional Certifications</h3>
+        <div>
+            <span class="cert-badge">GIAC Reverse Engineering & Malware Analysis (GREM)</span>
+            <span class="cert-badge">GIAC Certified Incident Handler (GCIH)</span>
+            <span class="cert-badge">GIAC Network Forensic Analyst (GNFA)</span>
+            <span class="cert-badge">GIAC Python Coder (GPYC)</span>
+            <span class="cert-badge">CompTIA Security+</span>
+            <span class="cert-badge">EC-Council Certified Ethical Hacker (CEH)</span>
+            <span class="cert-badge">CompTIA Network+</span>
+            <span class="cert-badge">CompTIA A+</span>
+            <span class="cert-badge">SANS Cyber Aces Training</span>
+            <span class="cert-badge">Offensive Security Training</span>
+            <span class="cert-badge">Military Cyber Warfare Course</span>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+        <h2>Get In Touch</h2>
+        <p>I'm always interested in discussing new opportunities, cybersecurity challenges, and collaborative projects. Feel free to reach out through any of the following channels:</p>
+        
+        <div class="contact-buttons" style="margin-top: 2rem; justify-content: flex-start;">
+            <a href="mailto:zchbrsn@gmail.com" class="btn">Email: zchbrsn@gmail.com</a>
+            <a href="https://www.linkedin.com/in/zchbrsn/" class="btn btn-secondary" target="_blank">LinkedIn Profile</a>
+            <a href="https://github.com/zchbrsn" class="btn btn-secondary" target="_blank">GitHub Profile</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Zachary E. M. Burson. All rights reserved.</p>
+        <p>Cybersecurity Professional | Military Veteran | Continuous Learner</p>
+    </footer>
+</body>
+</html>
